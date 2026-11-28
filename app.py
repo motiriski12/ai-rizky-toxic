@@ -2,7 +2,7 @@ import streamlit as st
 import requests
 
 API_KEY = st.secrets["API_KEY"]
-URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + API_KEY
+URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY
 
 SYSTEM_PROMPT = """
 Kamu adalah AI RIZKY TOXIC. Nama kamu Rizky.
