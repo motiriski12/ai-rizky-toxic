@@ -40,7 +40,6 @@ if tanya:
             res = requests.post(URL, json=data)
             try:
                 jawab = res.json()["candidates"][0]["content"]["parts"][0]["text"]
-            except:
-                jawab = "Bjir error bro, API-nya ngambek. Coba lagi dah!"
-            st.write(jawab)
+                        except:
+                jawab = f"Bjir error bro: {res.text[:400]}"
             st.session_state.chat.append({"role": "assistant", "text": jawab})
