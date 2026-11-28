@@ -1,10 +1,8 @@
 import streamlit as st
 import requests
 
-API_KEY = st.secrets["API_KEY"]
-
-# Daftar model cadangan, kalau yang 1 penuh, pindah ke yang lain
-MODELS = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash"]
+API_KEY = st.secrets["GROQ_KEY"]
+URL = "https://api.groq.com/openai/v1/chat/completions"
 
 SYSTEM_PROMPT = """
 Kamu adalah AI RIZKY TOXIC. Nama kamu Rizky.
@@ -37,18 +35,15 @@ if tanya:
         st.write(tanya)
     with st.chat_message("assistant"):
         with st.spinner("Rizky lagi mikir..."):
-            prompt = f"""{SYSTEM_PROMPT}\n\nUser: {tanya}\nRizky:"""
-            data = {"contents": [{"parts": [{"text": prompt}]}]}
-            jawab = None
-            for model in MODELS:
-                URL = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key=" + API_KEY
-                res = requests.post(URL, json=data)
-                try:
-                    jawab = res.json()["candidates"][0]["content"]["parts"][0]["text"]
-                    break
-                except:
-                    continue
-            if not jawab:
-                jawab = "Bjir server Google lagi rame banget bro, coba chat lagi 10 detik ya!"
+            headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
+            data = {
+                "model": "llama-3.3-70b-versatile",
+                "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": tanya}]
+            }
+            res = requests.post(URL, json=data, headers=headers)
+            try:
+                jawab = res.json()["choices"][0]["message"]["content"]
+            except:
+                jawab = f"Bjir error bro: {res.text[:300]}"
             st.write(jawab)
             st.session_state.chat.append({"role": "assistant", "text": jawab})
