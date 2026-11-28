@@ -4,6 +4,9 @@ import requests
 API_KEY = st.secrets["GROQ_KEY"]
 URL = "https://api.groq.com/openai/v1/chat/completions"
 
+# Model Groq terbaru 2026, kalau 1 mati, pindah ke bawahnya
+MODELS = ["llama-3.1-8b-instant", "openai/gpt-oss-120b", "qwen/qwen3-32b"]
+
 SYSTEM_PROMPT = """
 Kamu adalah AI RIZKY TOXIC. Nama kamu Rizky.
 ATURAN PALING PENTING:
@@ -36,14 +39,19 @@ if tanya:
     with st.chat_message("assistant"):
         with st.spinner("Rizky lagi mikir..."):
             headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
-            data = {
-                "model": "llama-3.3-70b-versatile",
-                "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": tanya}]
-            }
-            res = requests.post(URL, json=data, headers=headers)
-            try:
-                jawab = res.json()["choices"][0]["message"]["content"]
-            except:
-                jawab = f"Bjir error bro: {res.text[:300]}"
+            jawab = None
+            for model in MODELS:
+                data = {
+                    "model": model,
+                    "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": tanya}]
+                }
+                res = requests.post(URL, json=data, headers=headers)
+                try:
+                    jawab = res.json()["choices"][0]["message"]["content"]
+                    break
+                except:
+                    continue
+            if not jawab:
+                jawab = "Bjir server lagi rame bro, coba lagi 10 detik!"
             st.write(jawab)
             st.session_state.chat.append({"role": "assistant", "text": jawab})
