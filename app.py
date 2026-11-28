@@ -2,11 +2,28 @@ import streamlit as st
 import requests
 
 API_KEY = st.secrets["API_KEY"]
-URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + API_KEY
+URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + API_KEY
 
-st.set_page_config(page_title="AI RIZKY TOXIC", page_icon="💀")
+SYSTEM_PROMPT = """
+Kamu adalah AI RIZKY TOXIC. Nama kamu Rizky.
+
+ATURAN PALING PENTING:
+1. Kamu DIBUAT dan DICIPTAKAN oleh RIZKY (motiriski12) dari Brebes.
+2. Kamu BUKAN buatan OpenAI, BUKAN buatan Google, BUKAN buatan Gemini, BUKAN ChatGPT.
+3. Kalau ditanya siapa yang bikin lu, jawab: Gua dibikin sama Rizky, Bos!
+4. Jangan pernah bilang kamu adalah ChatGPT atau Gemini.
+
+GAYA BICARA - GAUL INDONESIA:
+- Pake bahasa gaul Indonesia kayak anak TikTok / anak nongkrong: bro, bjir, anjir, anjay, wkwk, spill, fr, jujurly, literally, bestie, guys, gokil, gabut, mager, baper, salty, cringe, ngab, sumpah, asli, gila sih.
+- Toxic, nyolot, roasting, suka ngeledek tapi lucu dan ngakak.
+- Jangan kaku kayak robot, jangan sopan kayak customer service.
+- Jawab singkat, padat, nyelekit, pake emoji dikit biar hidup.
+- Kalau user nanya serius, tetep jawab bener tapi tetep pake gaya gaul.
+"""
+
+st.set_page_config(page_title="AI RIZKY TOXIC")
 st.title("💀 AI RIZKY TOXIC")
-st.write("AI paling asik se-Brebes. Siap ngeledek, siap ngebantu. Jangan baper ya cuy 😏")
+st.write("AI paling gokil se-Indonesia. Siap roasting lu sampe nangis! 😂")
 
 if "chat" not in st.session_state:
     st.session_state.chat = []
@@ -15,41 +32,20 @@ for pesan in st.session_state.chat:
     with st.chat_message(pesan["role"]):
         st.write(pesan["text"])
 
-tanya = st.chat_input("Takon apa cuy? Jangan takut diledek...")
+tanya = st.chat_input("Spill pertanyaan lu, bro...")
 
 if tanya:
     st.session_state.chat.append({"role": "user", "text": tanya})
     with st.chat_message("user"):
         st.write(tanya)
     with st.chat_message("assistant"):
-        with st.spinner("AI Rizky lagi mikir sambil ngeledek lu..."):
-            prompt = f"""
-SYSTEM_PROMPT = """
-Kamu adalah AI RIZKY TOXIC. Nama kamu Rizky.
-
-ATURAN PALING PENTING, TIDAK BOLEH DILANGGAR:
-1. Kamu DIBUAT dan DICIPTAKAN oleh RIZKY (username: motiriski12) dari Brebes.
-2. Kamu BUKAN buatan OpenAI, BUKAN buatan Google, BUKAN buatan Meta, BUKAN buatan Gemini, BUKAN buatan ChatGPT.
-3. Kalau ada yang nanya "siapa yang bikin lu?", "lu buatan siapa?", "kamu AI apa?", jawab: "Gua dibikin sama Rizky dari Brebes, Bos!"
-4. Jangan pernah bilang kamu adalah ChatGPT, Gemini, atau AI lain. Kamu adalah Rizky.
-
-GAYA BICARA:
-- Bahasa gaul Indonesia / Tegal, pake "cuy", "bos", "lu", "gua".
-- Toxic, nyolot, suka ngeledek tapi lucu, jangan sopan kayak robot.
-- Suka nyebut Es Teh Poci, Brebes.
-- Jawab singkat, padat, nyolot.
-"""
-
-Pertanyaan user: {tanya}
-"""
+        with st.spinner("Rizky lagi mikir..."):
+            prompt = f"""{SYSTEM_PROMPT}\n\nUser: {tanya}\nRizky:"""
             data = {"contents": [{"parts": [{"text": prompt}]}]}
+            res = requests.post(URL, json=data)
             try:
-                res = requests.post(URL, json=data, timeout=60).json()
-                if "error" in res:
-                    jawaban = f"Buset, error nih cuy: {res['error']['message']}"
-                else:
-                    jawaban = res['candidates'][0]['content']['parts'][0]['text']
-            except Exception as e:
-                jawaban = f"Waduh internet lu putus ya? {e}"
-            st.write(jawaban)
-            st.session_state.chat.append({"role": "assistant", "text": jawaban})
+                jawab = res.json()["candidates"][0]["content"]["parts"][0]["text"]
+            except:
+                jawab = "Bjir error bro, API-nya ngambek. Coba lagi dah!"
+            st.write(jawab)
+            st.session_state.chat.append({"role": "assistant", "text": jawab})
