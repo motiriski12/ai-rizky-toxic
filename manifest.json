@@ -6,7 +6,7 @@
   "display": "standalone",
   "background_color": "#000A1A",
   "theme_color": "#00D4FF",
-  "icons": [
+  "icons": [{"src": "icon.png","sizes": "512x512","type": "image/png"}]
     {
       "src": "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
       "sizes": "512x512",
