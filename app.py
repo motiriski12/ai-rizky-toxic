@@ -139,35 +139,6 @@ if suara_user and "sudah" not in st.session_state:
     if tanya_suara: tanya = tanya_suara
     del st.session_state.sudah; st.rerun()
 
-if tanya:
-    st.session_state.chat.append({"role": "user", "text": tanya})
-    st.session_state.hitung += 1
-    if any(k in tanya.lower() for k in ["gua suka", "aku suka", "hobi gua", "gue tinggal", "gua tinggal"]):
-        st.session_state.fakta = (st.session_state.fakta + " | " + tanya)[:500]
-    with st.chat_message("user"):
-        st.write(tanya)
-        if foto: st.image(foto, width=250)
-    with st.chat_message("assistant"):
-        with st.spinner("Rizky lagi mikir..."):
-            history = [{"role": "system", "content": SYSTEM_PROMPT + f"\nFAKTA USER: {st.session_state.get('fakta','-')} User namanya {st.session_state.nama}."}]
-            for p in st.session_state.chat[-6:]: history.append({"role": p["role"], "content": p["text"]})
-            jawab = None
-            daftar = [MODEL_MATA, MODEL_CHAT] if foto else [MODEL_CHAT]
-            for m in daftar:
-                try:
-                    if foto:
-                        b64 = base64.b64encode(foto.getvalue()).decode()
-                        history[-1] = {"role": "user", "content": [{"type": "text", "text": tanya + " Bedah foto ini!"}, {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}]}
-                    res = requests.post(URL_CHAT, headers={"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}, json={"model": m, "messages": history, "temperature": 0.7}, timeout=30)
-                    data = res.json()
-                    if "error" in data: continue
-                    jawab = sensor(data["choices"][0]["message"]["content"]); break
-                except: continue
-            if not jawab: jawab = "Bjir server lagi rame, diemin 1 menit bro!"
-            st.write(jawab)
-            link_suara = bikin_suara(jawab)
-            if mode_suara: st.audio(link_suara, format="audio/mp3", autoplay=True)
-            st.session_state.chat.append({"role": "assistant", "text": jawab, "suara": link_suara})
-            st.session_state.memory_db[st.session_state.nama] = {"chat": st.session_state.chat, "hitung": st.session_state.hitung, "fakta": st.session_state.get("fakta","")}
-            save_ingatan(st.session_state.memory_db)
-            st.rerun()
+MODEL_CHAT = "llama-3.3-70b-versatile"
+MODEL_MATA = "llama-3.2-11b-vision-preview"
+MODEL_TELINGA = "whisper-large-v3"
