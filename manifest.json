@@ -1,14 +1,10 @@
 {
   "name": "AI RIZKY TOXIC",
   "short_name": "RIZKY TOXIC",
-  "description": "AI Toxic dari Brebes buatan RIZKY",
+  "description": "AI Toxic dari Brebes",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#000A1A",
   "theme_color": "#00D4FF",
-  "icons": [{"src": "icon.png","sizes": "512x512","type": "image/png"}]
-    {
-      
-    }
-  
+  "icons": [{"src": "icon.png","sizes": "512x512","type": "image/png","purpose": "any"}]
 }
