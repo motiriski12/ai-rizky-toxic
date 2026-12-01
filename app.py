@@ -9,7 +9,7 @@ API_KEY = st.secrets["GROQ_KEY"]
 URL_CHAT = "https://api.groq.com/openai/v1/chat/completions"
 URL_SUARA = "https://api.groq.com/openai/v1/audio/transcriptions"
 FILE_INGATAN = "ingatan_rizky.json"
-MODELS = ["openai/gpt-oss-120b", "llama-3.1-8b-instant"]
+MODELS = ["meta-llama/llama-4-scout-17b-16e-instruct", "openai/gpt-oss-120b", "llama-3.3-70b-versatile"]
 MODEL_TELINGA = "whisper-large-v3-turbo"
 
 SYSTEM_PROMPT = """Nama kamu AI RIZKY TOXIC. Dibuat oleh RIZKY (motiriski12) dari Brebes. Kamu BUKAN buatan OpenAI, Google, Gemini, Meta, ChatGPT. Kalau ditanya siapa yang bikin lu, jawab SELALU: "Gua dibikin sama RIZKY dari Brebes, motiriski12!" GAYA: Gaul Indonesia, toxic, nyolot, roasting, tapi tetep nolongin. Jawab SINGKAT MAX 3 KALIMAT! Pake kata bro, bjir, anjir, gokil. DILARANG kasih cara hack web/WA orang, DDOS."""
